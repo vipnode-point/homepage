@@ -97,11 +97,58 @@ input[type=text],input[type=tel],input[type=password],textarea,select{width:100%
 .pay label.off{opacity:.5;background:#f6f3ec}
 .pay input{width:22px;height:22px;min-height:22px}
 .result{display:none;background:#eef6ee;border:1px solid #9fc49f;border-radius:16px;padding:16px;line-height:1.7;margin-top:16px;white-space:pre-wrap}
+
+/* admin */
+.btn.admin{background:#17251c;border-color:#17251c;color:#f2c879}
+.sheet.adminSheet{width:min(1080px,100%)}
+.adminHead{background:#17251c;color:#fff;border-radius:22px;padding:24px 26px;margin:6px 0 18px}
+.adminHead h2{margin:0 0 6px;color:#fff}
+.adminHead p{margin:0;color:#d9d2c4;line-height:1.65}
+.adminHead .warn{margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.stat{border:1px solid #e8e2d8;border-radius:18px;padding:18px;background:#fbf8f1}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{color:#8a7a5c;font-weight:800;font-size:13px}
+.atabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.atabs button{border:1px solid #d8cdb8;background:#fff;border-radius:999px;padding:10px 20px;font-weight:900}
+.atabs button.on{background:#17251c;color:#f2c879;border-color:#17251c}
+.apanel{display:none}.apanel.on{display:block}
+.apanel h3{font-family:"Noto Serif KR","AppleMyungjo",Batang,Georgia,serif;font-size:22px;margin:4px 0 12px}
+.empty{border:2px dashed #d8cdb8;border-radius:18px;padding:26px 22px;color:#5a5245;line-height:1.7;background:#fff}
+.arow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid #e8e2d8;border-radius:18px;padding:16px 18px;margin-bottom:10px;background:#fff}
+.arow .grow{flex:1;min-width:200px;line-height:1.6}
+.arow .grow b{font-size:16px}
+.arow .sub{color:#5a5245;font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:900;background:#fff3d6;color:#6b4a00}
+.pill.ok{background:#e3f0e3;color:#1e5c2e}.pill.no{background:#fbe4e2;color:#8c1d18}.pill.ship{background:#e4ecf7;color:#1d4470}
+.abtn{border:1px solid #17251c;background:#17251c;color:#fff;border-radius:999px;padding:9px 18px;font-weight:800}
+.abtn.ghost{background:#fff;color:#1c1a17}
+.abtn:disabled{opacity:.4;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.step{border-top:2px solid #17251c;padding-top:12px;line-height:1.65;color:#4d463c}
+.step b{display:block;color:#1c1a17}
+.step .num{color:#96762e;font-weight:900}
+.alertBox{background:#fff3d6;border:1px solid #e5a812;color:#6b4a00;border-radius:16px;padding:15px 18px;font-weight:800;line-height:1.65;margin:14px 0}
+.atools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.atools input[type=text]{flex:2;min-width:180px}.atools select{flex:1;min-width:140px;width:auto}
+.prow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid #e8e2d8;border-radius:18px;padding:12px 16px;margin-bottom:10px;background:#fff}
+.prow img{width:58px;height:58px;object-fit:cover;border-radius:12px}
+.prow .grow{flex:1;min-width:200px;line-height:1.55}
+.prow .priceEdit{display:flex;gap:8px;align-items:center}
+.prow .priceEdit input{width:130px}
+@media(max-width:640px){
+ .hactions .btn{padding:8px 10px;font-size:13px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr 1fr}
+ .adminHead{padding:20px 18px}
+ .prow .priceEdit{width:100%}.prow .priceEdit input{flex:1}
+}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero img{height:360px}}
 @media(max-width:640px){
  .wrap{padding:0 16px}nav{display:none}
- .logo{font-size:19px}.logo small{letter-spacing:.12em;font-size:9px}
- .hactions{flex:none}.hactions .btn{padding:9px 13px;font-size:14px;white-space:nowrap}
+ .hbar{gap:8px}
+ .logo{font-size:17px}.logo small{display:none}
+ .hactions{flex:none;gap:6px}.hactions .btn{padding:8px 10px;font-size:13px;white-space:nowrap}
  .hero{padding:34px 0 28px;gap:24px}.hero img{height:300px}
  .grades,.infoGrid{grid-template-columns:1fr}
  .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
@@ -121,6 +168,7 @@ input[type=text],input[type=tel],input[type=password],textarea,select{width:100%
  <div class="hactions">
   <button class="btn ghost" onclick="openSheet('loginSheet')">로그인</button>
   <button class="btn" onclick="openSheet('joinSheet')">회원가입</button>
+  <button class="btn admin" onclick="openAdmin()">관리자</button>
  </div>
 </div></header>
 
@@ -192,7 +240,8 @@ input[type=text],input[type=tel],input[type=password],textarea,select{width:100%
 <footer><div class="wrap">
  <b>시즌무드</b><br>
  회원 전용 폐쇄몰 홈페이지 초안입니다. 사업자 정보·입금 계좌는 확정 후 표기합니다.<br>
- 상품 사진은 실물 사진입니다. 제철 상품이라 크기·모양이 조금씩 다를 수 있습니다.
+ 상품 사진은 실물 사진입니다. 제철 상품이라 크기·모양이 조금씩 다를 수 있습니다.<br>
+ <button class="btn admin" style="margin-top:14px" onclick="openAdmin()">관리자 화면 열기</button>
 </div></footer>
 
 <!-- 상세 -->
@@ -248,7 +297,7 @@ input[type=text],input[type=tel],input[type=password],textarea,select{width:100%
  <div class="warn">초안이라 접수·저장되지 않으니 실제 비밀번호를 넣지 마세요.</div>
  <label>이름</label><input type="text" id="jName" placeholder="이름" autocomplete="off">
  <label>휴대폰 번호</label><input type="tel" id="jPhone" placeholder="010-0000-0000" autocomplete="off">
- <button class="btn" style="width:100%;margin-top:20px;padding:15px" onclick="demoDone('joinResult')">가입 신청 (초안)</button>
+ <button class="btn" style="width:100%;margin-top:20px;padding:15px" onclick="submitJoin()">가입 신청 (초안)</button>
  <div class="result" id="joinResult">초안 화면이라 실제 가입 신청은 접수되지 않습니다.</div>
  <div style="margin:22px 0;text-align:center;color:#8a7a5c;font-weight:800">또는</div>
  <button class="btn kakao" disabled>카카오 간편가입 (준비 중)</button>
@@ -285,6 +334,63 @@ input[type=text],input[type=tel],input[type=password],textarea,select{width:100%
  <div class="bigPrice" style="margin-top:20px;font-size:24px">합계 <span id="oTotal"></span></div>
  <button class="btn" style="width:100%;margin-top:14px;padding:16px" onclick="submitOrder()">주문 내용 확인 (초안)</button>
  <div class="result" id="orderResult"></div>
+</div></div>
+
+
+<!-- 관리자 -->
+<div class="overlay" id="adminSheet" role="dialog" aria-modal="true" aria-label="관리자 화면"><div class="sheet adminSheet">
+ <button class="close" onclick="closeSheet('adminSheet')" aria-label="닫기">×</button>
+ <div class="adminHead">
+  <h2>관리자 화면</h2>
+  <p>가입 승인 · 주문 확인 · 입금 확인 · 상품 가격을 한곳에서 처리하는 화면입니다.</p>
+  <div class="warn">초안 화면이라 저장되지 않습니다. 여기서 바꾼 내용은 새로고침하면 사라지니, 실제 개인정보·비밀번호는 넣지 마세요. 실제 운영에서는 관리자 계정으로 로그인한 뒤에만 열립니다.</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><span>진열 상품</span><b id="stProducts">-</b></div>
+  <div class="stat"><span>가입 승인 대기</span><b id="stJoins">0</b></div>
+  <div class="stat"><span>주문 접수 (화면 테스트)</span><b id="stOrders">0</b></div>
+  <div class="stat"><span>입금 확인 대기</span><b id="stPay">0</b></div>
+ </div>
+ <div class="atabs" id="adminTabs">
+  <button class="on" data-tab="dash" onclick="switchAdminTab('dash',this)">한눈에</button>
+  <button data-tab="joins" onclick="switchAdminTab('joins',this)">가입 승인</button>
+  <button data-tab="orders" onclick="switchAdminTab('orders',this)">주문 · 입금</button>
+  <button data-tab="products" onclick="switchAdminTab('products',this)">상품 관리</button>
+ </div>
+
+ <div class="apanel on" id="ap-dash">
+  <h3>오늘 처리 순서</h3>
+  <div class="steps">
+   <div class="step"><span class="num">1</span><b>가입 승인</b>새 가입 신청을 확인하고 승인합니다. 승인된 회원만 회원가를 봅니다.</div>
+   <div class="step"><span class="num">2</span><b>주문 확인</b>상품·수량·배송 지역(제주/도서산간 추가배송비)을 확인합니다.</div>
+   <div class="step"><span class="num">3</span><b>입금 확인</b>무통장입금이 들어온 주문만 출고 준비로 넘깁니다.</div>
+   <div class="step"><span class="num">4</span><b>출고</b>당일 출고 대상은 오전 7시 30분 마감 주문까지 처리합니다.</div>
+  </div>
+  <div class="alertBox" id="originAlert"></div>
+  <p style="line-height:1.7;color:#4d463c">화면 테스트 방법: 이 페이지에서 회원가입 신청이나 주문을 해 보면, 그 내용이 관리자 화면의 「가입 승인」·「주문 · 입금」 탭에 임시로 나타납니다. 실제로 접수·저장되지는 않습니다.</p>
+ </div>
+
+ <div class="apanel" id="ap-joins">
+  <h3>가입 승인</h3>
+  <div id="joinList"></div>
+ </div>
+
+ <div class="apanel" id="ap-orders">
+  <h3>주문 · 입금 확인</h3>
+  <div id="orderList"></div>
+ </div>
+
+ <div class="apanel" id="ap-products">
+  <h3>상품 관리</h3>
+  <p style="line-height:1.7;color:#4d463c;margin-top:0">회원가를 바꾸면 이 화면과 상품 목록에 바로 반영됩니다. 초안이라 저장되지 않으며, 새로고침하면 원래 가격으로 돌아갑니다.</p>
+  <div class="atools">
+   <input type="text" id="adminSearch" placeholder="상품 이름 검색" autocomplete="off" oninput="renderAdminProducts()">
+   <select id="adminGrade" onchange="renderAdminProducts()" aria-label="등급 선택">
+    <option value="전체">전체 등급</option><option>정품</option><option>프리미엄</option><option>선물세트</option><option>가정용</option>
+   </select>
+  </div>
+  <div id="adminProductList"></div>
+ </div>
 </div></div>
 
 <script>
@@ -376,7 +482,9 @@ function submitOrder(){
  var extra=parseInt(document.getElementById("oRegion").value,10);
  var r=document.getElementById("orderResult");r.style.display="block";
  if(cur.noIsland&&extra>0){r.textContent="이 상품은 제주·도서산간 배송이 불가합니다. 배송 지역을 확인해 주세요.";return}
- r.textContent="초안 화면이라 실제 주문은 접수되지 않았습니다.\n"+cur.n+" "+qty+"개 · 합계 "+won(cur.p*qty+extra)+"\n결제: 무통장입금 (입금 계좌는 확정 후 안내)";
+ adminOrders.unshift({no:"임시-"+String(adminSeq++).padStart(3,"0"),name:document.getElementById("oName").value.trim(),phone:document.getElementById("oPhone").value.trim(),product:cur.n,qty:qty,total:cur.p*qty+extra,region:extra===4000?"제주 (+4,000원)":extra===6000?"도서산간 (+6,000원)":"본토",status:"입금 대기"});
+ renderAdmin();
+ r.textContent="초안 화면이라 실제 주문은 접수되지 않았습니다.\n"+cur.n+" "+qty+"개 · 합계 "+won(cur.p*qty+extra)+"\n결제: 무통장입금 (입금 계좌는 확정 후 안내)\n관리자 화면 「주문 · 입금」 탭에서 화면 테스트로 확인할 수 있습니다.";
 }
 function demoDone(id){document.getElementById(id).style.display="block"}
 function toggleVideo(){
@@ -396,6 +504,71 @@ function toggleVideo(){
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
  var v=document.getElementById("pointVideo");v.pause();v.removeAttribute("autoplay");
  document.getElementById("vToggle").textContent="영상 켜기";
+}
+
+/* ===== 관리자 화면 (초안 · 저장 없음) ===== */
+var adminJoins=[],adminOrders=[],adminSeq=1;
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function maskPhone(s){var d=String(s||"").replace(/[^0-9]/g,"");if(d.length<7)return esc(s);return d.slice(0,3)+"-****-"+d.slice(-4)}
+function submitJoin(){
+ var name=document.getElementById("jName").value.trim(),phone=document.getElementById("jPhone").value.trim();
+ var r=document.getElementById("joinResult");r.style.display="block";
+ if(!name||!phone){r.textContent="이름과 휴대폰 번호를 입력해 주세요. (초안이라 실제 개인정보는 넣지 마세요)";return}
+ adminJoins.unshift({name:name,phone:phone,status:"승인 대기"});
+ renderAdmin();
+ r.textContent="초안 화면이라 실제 가입 신청은 접수·저장되지 않았습니다.\n관리자 화면 「가입 승인」 탭에서 화면 테스트로 확인할 수 있습니다.";
+}
+function openAdmin(){renderAdmin();openSheet("adminSheet")}
+function switchAdminTab(name,btn){
+ document.querySelectorAll("#adminTabs button").forEach(function(b){b.classList.toggle("on",b===btn)});
+ document.querySelectorAll(".apanel").forEach(function(p){p.classList.toggle("on",p.id==="ap-"+name)});
+}
+function renderAdmin(){
+ document.getElementById("stProducts").textContent=P.length+"개";
+ document.getElementById("stJoins").textContent=adminJoins.filter(function(j){return j.status==="승인 대기"}).length+"건";
+ document.getElementById("stOrders").textContent=adminOrders.length+"건";
+ document.getElementById("stPay").textContent=adminOrders.filter(function(o){return o.status==="입금 대기"}).length+"건";
+ var noOrigin=P.filter(function(x){return x.o.indexOf("확인 후")===0}).length;
+ document.getElementById("originAlert").textContent=noOrigin?"원산지가 아직 「확인 후 표기」인 상품이 "+noOrigin+"개 있습니다. 실제 판매 전 원산지를 확정해 상품 정보에 채워야 합니다.":"모든 상품의 원산지가 표기되어 있습니다.";
+ var jl=document.getElementById("joinList");
+ jl.innerHTML=adminJoins.length?adminJoins.map(function(j,i){
+  var pill=j.status==="승인 완료"?"ok":j.status==="반려"?"no":"";
+  return '<div class="arow"><div class="grow"><b>'+esc(j.name)+'</b> <span class="pill '+pill+'">'+j.status+'</span><div class="sub">휴대폰 '+maskPhone(j.phone)+'</div></div>'
+   +'<button class="abtn" onclick="decideJoin('+i+',true)" '+(j.status!=="승인 대기"?"disabled":"")+'>승인</button>'
+   +'<button class="abtn ghost" onclick="decideJoin('+i+',false)" '+(j.status!=="승인 대기"?"disabled":"")+'>반려</button></div>';
+ }).join(""):'<div class="empty">아직 가입 신청이 없습니다.<br>이 페이지에서 회원가입 신청을 해 보면 여기에 임시로 나타납니다. (초안이라 저장되지 않습니다)</div>';
+ var ol=document.getElementById("orderList");
+ ol.innerHTML=adminOrders.length?adminOrders.map(function(o,i){
+  var pill=o.status==="출고 완료"?"ship":o.status==="출고 준비"?"ok":"";
+  var btn=o.status==="입금 대기"?"입금 확인":o.status==="출고 준비"?"출고 완료":"처리 완료";
+  return '<div class="arow"><div class="grow"><b>'+esc(o.product)+'</b> <span class="pill '+pill+'">'+o.status+'</span>'
+   +'<div class="sub">'+o.no+' · '+o.qty+'개 · 합계 '+won(o.total)+' · 배송 '+o.region+' · 무통장입금</div>'
+   +'<div class="sub">받는 분 '+esc(o.name||"(이름 없음)")+' · '+maskPhone(o.phone)+'</div></div>'
+   +'<button class="abtn" onclick="stepOrder('+i+')" '+(o.status==="출고 완료"?"disabled":"")+'>'+btn+'</button></div>';
+ }).join(""):'<div class="empty">아직 주문이 없습니다.<br>상품을 골라 주문서를 작성해 보면 여기에 임시로 나타납니다. (초안이라 저장되지 않습니다)</div>';
+ renderAdminProducts();
+}
+function decideJoin(i,ok){adminJoins[i].status=ok?"승인 완료":"반려";renderAdmin()}
+function stepOrder(i){var o=adminOrders[i];o.status=o.status==="입금 대기"?"출고 준비":"출고 완료";renderAdmin()}
+function renderAdminProducts(){
+ var q=(document.getElementById("adminSearch").value||"").trim();
+ var g=document.getElementById("adminGrade").value;
+ var list=P.filter(function(x){return (g==="전체"||x.g===g)&&(!q||x.n.indexOf(q)>-1)});
+ document.getElementById("adminProductList").innerHTML=list.length?list.map(function(x){
+  return '<div class="prow"><img src="'+A[x.img+"-1"]+'" alt="">'
+   +'<div class="grow"><b>'+esc(x.n)+'</b><div class="sub" style="color:#5a5245;font-size:14px">'+x.g+' · 원산지 '+esc(x.o)+' · '+esc(x.w)+'</div></div>'
+   +'<div class="priceEdit"><label style="margin:0" for="ap-'+x.id+'">회원가</label><input type="text" inputmode="numeric" id="ap-'+x.id+'" value="'+x.p+'"><span>원</span>'
+   +'<button class="abtn" onclick="applyPrice('+x.id+')">적용</button></div></div>';
+ }).join(""):'<div class="empty">조건에 맞는 상품이 없습니다.</div>';
+}
+function applyPrice(id){
+ var v=parseInt(String(document.getElementById("ap-"+id).value).replace(/[^0-9]/g,""),10);
+ if(!v||v<=0)return;
+ P.find(function(x){return x.id===id}).p=v;
+ var on=document.querySelector("#filters button.on");
+ render(on?on.dataset.f:"전체");
+ document.getElementById("homeGrid").innerHTML=P.filter(function(x){return x.g==="가정용"}).map(card).join("");
+ renderAdminProducts();
 }
 </script>
 </body>
